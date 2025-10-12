@@ -1,25 +1,18 @@
-<html>
-<head>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <script src="https://sandbox.payfast.co.za/onsite/engine.js"></script>
-</head>
-<body>
-    <script>
-            // PayFast Onsite Payment Integration
-            const queryString = window.location.search;
-            const urlParams = new URLSearchParams(queryString);
-            const uuid = urlParams.get('uuid');
-            
-            window.payfast_do_onsite_payment({"uuid":uuid}, function (result) {
-                if (result === true) {
-                    // Payment Completed - redirect to your return URL
-                    location.href = 'https://brandability.co.za/return';
-                }
-                else {
-                    // Payment Window Closed - redirect to your cancel URL
-                    location.href = 'https://brandability.co.za/cancel';
-                }
-            }); 
-        </script>
-</body>
-</html>
+<script src="https://sandbox.payfast.co.za/onsite/engine.js"></script>
+<script>
+    // retrieve the uuid that is passed to this file and send it to PayFast onsite engine
+    const queryString = window.location.search;
+    const urlParams = new URLSearchParams(queryString);
+    const uuid = urlParams.get('uuid');
+
+    window.payfast_do_onsite_payment({"uuid":uuid}, function (result) {
+        if (result === true) {
+            // Payment Completed
+            location.href = 'completed'; // triggers payment completed widget on app
+        }
+        else {
+            // Payment Window Closed
+            location.href = 'closed'; // triggers payment cancelled widget on app
+        }
+    });
+</script>
